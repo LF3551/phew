@@ -1,24 +1,30 @@
+# Dependabot: at most one grouped pull request a month per ecosystem, to keep the noise down.
+# Libraries: minor and patch versions only; major versions are updated by hand, when there is a
+# reason. GitHub Actions: every update, majors included, in one pull request.
+# Security updates for vulnerable dependencies are separate and still come as soon as needed.
 version: 2
 updates:
+
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
+      interval: monthly
+    open-pull-requests-limit: 3
     groups:
-      dev-dependencies:
-        dependency-type: development
+      dependencies:
+        patterns: ["*"]
         update-types: [minor, patch]
     ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       # Must match the minimum VS Code version in engines.vscode. Update both together by hand.
       - dependency-name: "@types/vscode"
-      # Must match the Node.js major version inside the VS Code extension host.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 3
     groups:
       github-actions:
         patterns: ["*"]
