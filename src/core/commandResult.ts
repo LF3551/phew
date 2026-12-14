@@ -75,11 +75,9 @@ export function describeShellResult(command: string, outcome: ShellOutcome, time
 export function countErrors(text: string): number {
   let count = 0;
   for (const line of text.split("\n")) {
-    if (
-      /\b(error|errors|failed|failure|fatal|exception|traceback|panic)\b|✗|✕|×/i.test(line) &&
-      !/\b0 (errors?|failed|failures?)\b/i.test(line)
-    )
-      count++;
+    // Remove the zero counts only, so that a real failure on the same line still counts.
+    const withoutZeros = line.replace(/\b0 (errors?|failed|failures?)\b/gi, "");
+    if (/\b(error|errors|failed|failure|fatal|exception|traceback|panic)\b|✗|✕|×/i.test(withoutZeros)) count++;
   }
   return count;
 }
