@@ -53,11 +53,20 @@ export function minorVersion(version: string): string {
   return version.split(".").slice(0, 2).join(".");
 }
 
+/** Compares "major.minor" strings numerically: "1.10" is newer than "1.9". */
+function compareMinor(a: string, b: string): number {
+  const [aMajor = 0, aMinor = 0] = a.split(".").map(Number);
+  const [bMajor = 0, bMinor = 0] = b.split(".").map(Number);
+  return aMajor - bMajor || aMinor - bMinor;
+}
+
 /** What to show after an update from `seen` to `current`; nothing after a fresh install or a patch. */
 export function whatsNewFor(current: string, seen: string | undefined): WhatsNew | undefined {
   if (!seen) return undefined;
   const minor = minorVersion(current);
   if (minor === minorVersion(seen)) return undefined;
+  // A downgrade (seen is newer than current) is not an update: no card.
+  if (compareMinor(minorVersion(seen), minor) > 0) return undefined;
   const items = notes[minor];
   return items ? { version: minor, items } : undefined;
 }
