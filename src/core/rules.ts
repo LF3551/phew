@@ -113,8 +113,25 @@ function unquote(value: string): string {
 
 function globsOf(value: FrontValue | undefined): string[] {
   if (value === undefined || typeof value === "boolean") return [];
-  const parts = Array.isArray(value) ? value : value.split(",");
+  const parts = Array.isArray(value) ? value : splitOutsideBraces(value);
   return parts.map((part) => part.trim().replace(/^\.\//, "")).filter(Boolean);
+}
+
+/** Splits "a,b" at commas, but not inside braces: "src/**\/*.{ts,tsx}" stays one glob. */
+function splitOutsideBraces(value: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const character of value) {
+    if (character === "{") depth++;
+    else if (character === "}") depth = Math.max(0, depth - 1);
+    if (character === "," && depth === 0) {
+      parts.push(current);
+      current = "";
+    } else current += character;
+  }
+  parts.push(current);
+  return parts;
 }
 
 /**
