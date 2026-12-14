@@ -23,6 +23,14 @@ test("understands the rule formats of other agents", () => {
     body: "Python rules",
   });
   expect(ruleFrom("b.instructions.md", "---\napplyTo: '**'\n---\nx", "manual").mode).toBe("always");
+  // A brace pattern keeps its comma; a comma outside braces still separates two globs.
+  expect(ruleFrom("d.instructions.md", "---\napplyTo: 'src/**/*.{ts,tsx}'\n---\nx", "manual").globs).toEqual([
+    "src/**/*.{ts,tsx}",
+  ]);
+  expect(ruleFrom("e.instructions.md", "---\napplyTo: '**/*.py, docs/*.md'\n---\nx", "manual").globs).toEqual([
+    "**/*.py",
+    "docs/*.md",
+  ]);
   expect(ruleFrom("c.instructions.md", "---\ndescription: Database work\n---\nx", "manual").mode).toBe("described");
   expect(ruleFrom("d.instructions.md", "Plain text", "manual").mode).toBe("manual");
   // Claude: paths; without paths always.
