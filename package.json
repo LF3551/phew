@@ -1835,7 +1835,7 @@
     "images": "node scripts/build.mjs && node scripts/readme-images.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@types/jsdom": "30.0.0",
     "@types/node": "22.20.7",
     "@types/vscode": "1.95.0",
