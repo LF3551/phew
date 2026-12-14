@@ -66,7 +66,8 @@ Pure TypeScript without the `vscode` module, so unit tests run in Node.js.
 
 `openaiCompatible.ts` streams chat completions with tool calls from any OpenAI-compatible API.
 `presets.ts` lists common providers and validates base URLs.
-`keyCommand.ts` gets short-lived keys from a command (`apiKeyCommand`): it parses a plain key or JSON with an expiry, keeps the key until shortly before it expires, and wraps `fetch` so that each request carries the current key and a 401 renews it once. The host runs the command in `host/keyCommandRunner.ts`.
+`keyCommand.ts` gets short-lived keys from a command (`apiKeyCommand`): it parses a plain key or JSON with an expiry, keeps the key until shortly before it expires, and wraps `fetch` so that each request carries the current key and a 401 renews it once.
+The host runs the command in `host/keyCommandRunner.ts`.
 
 ## `src/host`
 
@@ -106,12 +107,16 @@ Pure TypeScript without the `vscode` module, so unit tests run in Node.js.
 The chat view runs in a sandboxed webview with a strict Content Security Policy and a script nonce.
 `markdown.ts` builds DOM nodes from a safe Markdown subset and never parses HTML.
 `src/shared/protocol.ts` defines the messages between the view and the host, and the host validates every message.
-`terminalBlock.ts` shows each command in a terminal inside the chat (xterm.js): the same live output as the terminal in the panel, the mascot, the result, links to files, search, Your turn, and Phew it!. Keys go straight to the real shell; in the fallback without node-pty they go through `core/lineEditor.ts`. `terminalsPanel.ts` lists the terminals of the chat.
+`terminalBlock.ts` shows each command in a terminal inside the chat (xterm.js): the same live output as the terminal in the panel, the mascot, the result, links to files, search, Your turn, and Phew it!.
+Keys go straight to the real shell; in the fallback without node-pty they go through `core/lineEditor.ts`.
+`terminalsPanel.ts` lists the terminals of the chat.
 `core/outputLimit.ts` keeps huge output bounded for the model and the chat; `core/commandPolicy.ts` decides which commands run without asking.
 xterm.js adds `<style>` elements; they get the nonce of the page, so the policy needs no `unsafe-inline`.
 The menus under the input are separate modules: `modeMenu.ts`, `modelMenu.ts`, `attachMenu.ts`, and `approvalsPanel.ts`.
-A command that arrives finished (a chat that opens again) shows its output as text without a terminal, so long chats open fast; only commands that run get xterm. Short results fold into one line.
-`chatFind.ts` is Ctrl+F in the chat: matches use the CSS Custom Highlight API, so the text never changes. `setupCard.ts` is the first-run card (its options come from `core/setupOptions.ts`).
+A command that arrives finished (a chat that opens again) shows its output as text without a terminal, so long chats open fast; only commands that run get xterm.
+Short results fold into one line.
+`chatFind.ts` is Ctrl+F in the chat: matches use the CSS Custom Highlight API, so the text never changes.
+`setupCard.ts` is the first-run card (its options come from `core/setupOptions.ts`).
 Retry of a quiet model request: `core/agent.ts` runs each request with its own abort controller and gives the host a retry function (`requestControl`); the chat drops the unfinished text with `assistantDiscard`.
 Fork and Edit find a message in the history by its `checkpointId`: `AgentSession.before()` returns the history and the transcript before it.
 
