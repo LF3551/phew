@@ -145,7 +145,8 @@ export function formatCost(cost: number): string {
 
 export function formatTokens(tokens: number): string {
   if (tokens < 1000) return `${tokens}`;
-  if (tokens < 1_000_000) return `${(tokens / 1000).toFixed(1)}k`;
+  // Round first: 999,999 would show as "1000.0k" in thousands, so it moves to millions.
+  if (tokens < 999_950) return `${(tokens / 1000).toFixed(1)}k`;
   return `${(tokens / 1_000_000).toFixed(2)}M`;
 }
 
