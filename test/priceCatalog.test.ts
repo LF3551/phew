@@ -29,6 +29,12 @@ const profile = (provider: string, baseUrl: string, model: string, price?: { sou
   ...(price ? { price } : {}),
 });
 
+test("a vendor host matches only the domain or its subdomains", () => {
+  expect(vendorOf({ provider: "anthropic", baseUrl: "https://api.anthropic.com" })).toBe("anthropic");
+  expect(vendorOf({ provider: "anthropic", baseUrl: "https://notanthropic.com" })).toBeUndefined();
+  expect(vendorOf({ provider: "gemini", baseUrl: "https://notgoogleapis.com" })).toBeUndefined();
+});
+
 describe("parseOpenRouterModels", () => {
   test("turns prices per token into prices per million, and skips prices that are not prices", () => {
     expect(catalog.find((entry) => entry.id === "anthropic/claude-sonnet-5.5")).toEqual({
