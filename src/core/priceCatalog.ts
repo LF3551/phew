@@ -47,8 +47,10 @@ export function vendorOf(profile: { readonly provider: string; readonly baseUrl:
     // An address that does not parse has no vendor.
   }
   if (/^(localhost|127\.0\.0\.1|\[::1\]|::1)$/.test(host)) return "local";
-  if (profile.provider === "anthropic") return host.endsWith("anthropic.com") ? "anthropic" : undefined;
-  if (profile.provider === "gemini") return host.endsWith("googleapis.com") ? "google" : undefined;
+  // A host matches a domain only as the domain itself or a subdomain: "notanthropic.com" does not match.
+  const onDomain = (domain: string) => host === domain || host.endsWith(`.${domain}`);
+  if (profile.provider === "anthropic") return onDomain("anthropic.com") ? "anthropic" : undefined;
+  if (profile.provider === "gemini") return onDomain("googleapis.com") ? "google" : undefined;
   const vendors: readonly [RegExp, string][] = [
     [/(^|\.)openrouter\.ai$/, "openrouter"],
     [/(^|\.)openai\.com$/, "openai"],
