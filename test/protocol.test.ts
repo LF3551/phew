@@ -150,6 +150,8 @@ test("the model menu names models without repeats", async () => {
   ).toEqual({ title: "GitHub Copilot", detail: "claude-haiku-5.5 · OpenAI-compatible · 200K context" });
   expect(modelTitle({ id: "b", name: "Auto", provider: "vscode", model: "auto", active: false }).title).toBe("Auto");
   expect(contextSize(1_000_000)).toBe("1M");
+  expect(contextSize(999_600)).toBe("1M");
+  expect(contextSize(999_400)).toBe("999K");
   expect(parseWebviewMessage({ type: "useModel", id: "p1" })).toEqual({ type: "useModel", id: "p1" });
 });
 

@@ -19,6 +19,9 @@ test("previews the answer when the request repeats the title", () => {
     { role: "assistant", content: "Hello! How can I help?\n```ts\ncode\n```" },
   ];
   expect(chatPreview(history, "тест")).toBe("Hello! How can I help?");
+  // Underscores inside a word stay; emphasis markers go.
+  const names: ChatMessage[] = [{ role: "user", content: "rename snake_case_name and _this_ word" }];
+  expect(chatPreview(names, "New chat")).toBe("rename snake_case_name and this word");
   expect(chatPreview([], "x")).toBeUndefined();
 });
 
