@@ -76,6 +76,8 @@ export function parseMcpFile(
   }
   const inputs: McpInput[] = [];
   for (const item of Array.isArray(root.inputs) ? root.inputs : []) {
+    // A null or a number in the list is skipped; it must not drop the servers of the file.
+    if (typeof item !== "object" || item === null) continue;
     const input = item as Record<string, unknown>;
     if (typeof input.id === "string" && /^[\w.-]{1,64}$/.test(input.id)) {
       inputs.push({

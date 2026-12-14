@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - A failed command that prints "0 errors" on the same line as a real error now counts that error in its summary.
-- The cache writes of subagents now count in the cache line of the log.
+- An MCP config file with a `null` entry in `inputs` no longer drops all of its servers.
 
 ## [1.4.1] - 2026-11-21
 
