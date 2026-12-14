@@ -15,12 +15,16 @@ Phew writes the notes, but the format is plain Markdown so that any tool can rea
     └── <session id>/journal.jsonl
 ```
 
-- **Journal** (`sessions/<id>/journal.jsonl`): an append-only log with one JSON object per line: requests, edits, commands with exit codes, checks, task results. Secrets are removed before a line is written. Journals never leave the computer: they are always in `.phew/.gitignore`.
-- **Note** (`handoff/*.md`): one per session; later notes of the same session replace it. With `phew.handoff.share` set to `commit`, notes can be committed so that teammates and their agents can continue the work.
+- **Journal** (`sessions/<id>/journal.jsonl`): an append-only log with one JSON object per line: requests, edits, commands with exit codes, checks, task results.
+  Secrets are removed before a line is written.
+  Journals never leave the computer: they are always in `.phew/.gitignore`.
+- **Note** (`handoff/*.md`): one per session; later notes of the same session replace it.
+  With `phew.handoff.share` set to `commit`, notes can be committed so that teammates and their agents can continue the work.
 
 ## How agents find the note
 
-With your consent, Phew adds this section to `AGENTS.md`, and to `CLAUDE.md` and `GEMINI.md` when they exist. Phew changes only the text between the markers.
+With your consent, Phew adds this section to `AGENTS.md`, and to `CLAUDE.md` and `GEMINI.md` when they exist.
+Phew changes only the text between the markers.
 
 ```md
 <!-- phew:handoff:begin -->
@@ -32,7 +36,8 @@ Before you start, read `.phew/handoff/LATEST.md` if it exists. ...
 
 ## Format (`phew-handoff/1`)
 
-A YAML header, then Markdown. Every header value is JSON, which is also valid YAML, so a parser needs only `key: <JSON>` per line.
+A YAML header, then Markdown.
+Every header value is JSON, which is also valid YAML, so a parser needs only `key: <JSON>` per line.
 
 | Key | Meaning |
 |---|---|
@@ -47,7 +52,8 @@ A YAML header, then Markdown. Every header value is JSON, which is also valid YA
 
 Sections, in this order, each only when it has content: **Summary**, **Goal**, **Next steps**, **Decisions** (ids `D1`, `D2`…, kept across notes, replaced and dropped ones struck through), **Dead ends: do not repeat**, **Open questions**, **User preferences**, **Plan**, **Facts** (changed files, commands, requests: only from the journal), and **How to verify**.
 
-The facts come from the journal, so the model cannot invent which files changed or which checks passed. The other sections are written by the model.
+The facts come from the journal, so the model cannot invent which files changed or which checks passed.
+The other sections are written by the model.
 
 ## Freshness
 
@@ -61,7 +67,8 @@ Phew does this for `/continue` and tells the agent what changed, so it rereads t
 
 ## In Phew
 
-- `/handoff`: write a note now. Notes are also written after a task that changed files and when a long chat is compacted (`phew.handoff.auto`).
+- `/handoff`: write a note now.
+  Notes are also written after a task that changed files and when a long chat is compacted (`phew.handoff.auto`).
 - `/continue`, the **Continue** card on the welcome screen, or **Phew: Continue from Handoff Note…**: start a chat from a note.
 - **Phew: Point Other Agents to Handoff Notes**: update the section in `AGENTS.md`.
 - A new chat tells the agent about the unfinished work of other sessions: the latest note of up to three sessions that are not done.
