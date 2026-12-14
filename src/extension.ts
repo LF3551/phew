@@ -141,7 +141,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<PhewTe
   const automatic = context.extensionMode !== vscode.ExtensionMode.Test;
   const firstPrices = automatic ? setTimeout(updatePrices, 5000) : undefined;
   const dailyPrices = automatic ? setInterval(updatePrices, 6 * 60 * 60_000) : undefined;
-  context.subscriptions.push({ dispose: () => (clearTimeout(firstPrices), clearInterval(dailyPrices)) });
+  context.subscriptions.push({
+    dispose: () => {
+      clearTimeout(firstPrices);
+      clearInterval(dailyPrices);
+    },
+  });
   // Each answer of a model counts for its month, at its price, for the budget ring.
   models.onUsage = (profile, usage) => {
     const current = models.profiles().profiles.find((item) => item.id === profile.id) ?? profile;
