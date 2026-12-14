@@ -10,6 +10,15 @@ test("calculates cost and detects the budget limit", () => {
   expect(meter.exceeded()).toMatch(/limit/);
 });
 
+test("a subagent's cache writes count in the task", () => {
+  const task = new CostMeter(undefined, { maxCostPerTask: 0, maxTokensPerTask: 0 });
+  const subagent = new CostMeter(undefined, { maxCostPerTask: 0, maxTokensPerTask: 0 });
+  subagent.add({ inputTokens: 100, outputTokens: 10, cacheWriteTokens: 40 });
+  task.absorb(subagent);
+  expect(task.cacheWriteTokens).toBe(40);
+  expect(task.tokens).toBe(110);
+});
+
 test("limits tokens without a price", () => {
   const meter = new CostMeter(undefined, { maxCostPerTask: 1, maxTokensPerTask: 100 });
   meter.add({ inputTokens: 60, outputTokens: 40 });

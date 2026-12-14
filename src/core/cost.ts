@@ -82,6 +82,7 @@ export class CostMeter {
     this.input += other.inputTokens;
     this.output += other.outputTokens;
     this.cached += other.cachedTokens;
+    this.written += other.cacheWriteTokens;
     const cost = other.cost;
     if (cost !== undefined) {
       this.spent += cost;
