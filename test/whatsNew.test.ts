@@ -9,6 +9,8 @@ test("shows what is new after an update to a new minor version", () => {
 
 test("shows nothing after a fresh install, a patch, or a version without notes", () => {
   expect(whatsNewFor("0.5.0", undefined)).toBeUndefined();
+  // A downgrade is not an update.
+  expect(whatsNewFor("0.4.0", "0.5.0")).toBeUndefined();
   expect(whatsNewFor("0.5.3", "0.5.1")).toBeUndefined();
   expect(whatsNewFor("9.9.0", "0.5.0")).toBeUndefined();
 });
