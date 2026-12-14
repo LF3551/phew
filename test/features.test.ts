@@ -71,6 +71,9 @@ describe("attachments", () => {
 
   test("format context with safe fences", () => {
     const context = formatContext([{ title: "a.md", body: "```js\nx\n```", language: "md" }]);
+    // A body with a run of four backticks gets a fence of five.
+    const longRun = formatContext([{ title: "b.md", body: "a````b", language: "md" }]);
+    expect(longRun).toContain("`````md\na````b\n`````");
     expect(context).toContain("````md");
     expect(formatContext([])).toBe("");
   });

@@ -137,7 +137,9 @@ export interface ContextBlock {
 export function formatContext(blocks: readonly ContextBlock[]): string {
   if (blocks.length === 0) return "";
   const parts = blocks.map((block) => {
-    const fence = block.body.includes("```") ? "````" : "```";
+    // The fence must be longer than the longest run of backticks in the body, or the body closes it.
+    const longest = Math.max(0, ...(block.body.match(/`+/g) ?? []).map((run) => run.length));
+    const fence = "`".repeat(Math.max(3, longest + 1));
     return `### ${block.title}\n${fence}${block.language ?? ""}\n${block.body}\n${fence}`;
   });
   return `Attached context:\n\n${parts.join("\n\n")}`;
