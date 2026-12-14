@@ -45,7 +45,8 @@ export function modelMaker(model: { provider: ModelOption["provider"]; model: st
 /** "200K" or "1M". */
 export function contextSize(tokens: number | undefined): string {
   if (!tokens) return "";
-  if (tokens >= 1_000_000) return `${Number((tokens / 1_000_000).toFixed(1))}M`;
+  // 999,500 and more round to 1M, so that "1000K" never shows.
+  if (tokens >= 999_500) return `${Number((tokens / 1_000_000).toFixed(1))}M`;
   return `${Math.round(tokens / 1000)}K`;
 }
 
