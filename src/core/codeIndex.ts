@@ -174,7 +174,7 @@ export class CodeIndex {
    */
   search(query: string, limit = 8, queryVector?: readonly number[]): SearchHit[] {
     const terms = [...new Set(tokenize(query))];
-    if ((terms.length === 0 && !queryVector) || this.count === 0) return [];
+    if ((terms.length === 0 && !queryVector) || this.count === 0 || limit < 1) return [];
     const average = this.totalLength / this.count || 1;
     const k1 = 1.2;
     const b = 0.75;

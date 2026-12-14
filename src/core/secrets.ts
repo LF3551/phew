@@ -66,10 +66,11 @@ const secretRules: readonly SecretRule[] = [
     // An unquoted value in .env, shell, or YAML style: DB_PASSWORD=…, api_key: ….
     label: "secret value",
     pattern: new RegExp(
-      `^(\\s*(?:export\\s+)?[\\w.-]*(?:${secretWords})[\\w.-]*\\s*[:=]\\s*)([^\\s"'#(){}\\[\\],;$]{8,})\\s*$`,
+      `^(\\s*(?:export\\s+)?[\\w.-]*(?:${secretWords})[\\w.-]*\\s*[:=]\\s*)([^\\s"'#(){}\\[\\],;$]{8,})(\\s+#.*)?\\s*$`,
       "gim",
     ),
-    replace: (groups) => `${groups[1]}[REDACTED]`,
+    // A trailing comment ("# prod") stays; it is not part of the value.
+    replace: (groups) => `${groups[1]}[REDACTED]${groups[3] ?? ""}`,
   },
 ];
 

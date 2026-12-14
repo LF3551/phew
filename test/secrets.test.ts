@@ -52,3 +52,8 @@ test("keeps ordinary code unchanged", () => {
     "const token = getToken();\nif (password.length < 8) return;\nconst secretName = apiKeySecretName(url);\npassword: user.password,";
   expect(redactSecrets(code).text).toBe(code);
 });
+
+test("an unquoted secret with a trailing comment is still redacted, and the comment stays", () => {
+  const { text } = redactSecrets("DB_PASSWORD=hunter2hunter2 # prod");
+  expect(text).toBe("DB_PASSWORD=[REDACTED] # prod");
+});

@@ -3,12 +3,18 @@ import type { ChatMessage } from "./chat";
 const previewLength = 120;
 
 function oneLine(text: string): string {
-  return text
-    .replace(/\[\d+ image\(s\) were attached\]/g, "")
-    .replace(/```[\s\S]*?(```|$)/g, " ")
-    .replace(/[`*_#>]+/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    text
+      .replace(/\[\d+ image\(s\) were attached\]/g, "")
+      .replace(/```[\s\S]*?(```|$)/g, " ")
+      .replace(/[`*]+/g, "")
+      // Heading and quote markers at the start of a word; underscores only where emphasis uses them.
+      .replace(/(^|\s)#+\s+/g, " ")
+      .replace(/(^|\s)>\s?/g, "$1")
+      .replace(/(?<!\w)_+|_+(?!\w)/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 function clip(text: string): string {
