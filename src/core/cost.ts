@@ -158,7 +158,8 @@ export function findPrice(model: string, table: Readonly<Record<string, unknown>
     if (typeof input !== "number" || typeof output !== "number" || input < 0 || output < 0) return undefined;
     return { input, output };
   };
-  if (model in table) return valid(table[model]);
+  // Only the table's own keys count: "constructor" must not find Object.prototype.
+  if (Object.hasOwn(table, model)) return valid(table[model]);
   const prefix = Object.keys(table)
     .filter((key) => key.endsWith("*") && model.startsWith(key.slice(0, -1)))
     .sort((a, b) => b.length - a.length)[0];

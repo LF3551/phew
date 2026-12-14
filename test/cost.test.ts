@@ -1,6 +1,10 @@
 import { expect, test } from "vitest";
 import { CostMeter, findPrice, formatCost, formatTokens } from "../src/core/cost";
 
+test("a model name that is a property of Object still finds its prefix price", () => {
+  expect(findPrice("constructor", { "construct*": { input: 1, output: 2 } })).toEqual({ input: 1, output: 2 });
+});
+
 test("calculates cost and detects the budget limit", () => {
   const meter = new CostMeter({ input: 2, output: 8 }, { maxCostPerTask: 0.01, maxTokensPerTask: 0 });
   meter.add({ inputTokens: 1000, outputTokens: 500 });
