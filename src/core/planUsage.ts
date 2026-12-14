@@ -91,7 +91,9 @@ export function parseOpenRouter(credits: unknown, key: unknown): PlanUsage | und
           remaining: used !== undefined ? Math.max(0, limit - used) : undefined,
         }
       : undefined;
-  return { provider: "OpenRouter", plan: info.is_free_tier === true ? "Free" : "Paid", main, others: [] };
+  // The plan is known only from the key info; without it, no plan is shown.
+  const plan = typeof info.is_free_tier === "boolean" ? (info.is_free_tier ? "Free" : "Paid") : undefined;
+  return { provider: "OpenRouter", plan, main, others: [] };
 }
 
 /** The balance of DeepSeek from /user/balance: only what is left, without a limit. */
