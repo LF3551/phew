@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- An MCP config file with a string that holds a comma before `}` or `]`, such as `"a,}"`, keeps that string unchanged.
+
 ## [1.4.1] - 2026-11-21
 
 ### Added

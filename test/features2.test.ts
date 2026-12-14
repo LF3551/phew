@@ -372,6 +372,8 @@ describe("MCP configuration", () => {
     expect(claude.servers.map((server) => server.config.type)).toEqual(["stdio", "http"]);
     expect(parseMcpFile("not json", ".mcp.json").servers).toEqual([]);
     expect(stripJsonComments('{"a": "// not a comment", /* x */ "b": 1,}')).toBe('{"a": "// not a comment",  "b": 1}');
+    // A comma and a bracket inside a string stay as they are.
+    expect(stripJsonComments('{"env": "a,}", "args": ["x,]", "y",],}')).toBe('{"env": "a,}", "args": ["x,]", "y"]}');
   });
 
   test("resolves variables and lists the inputs", () => {
