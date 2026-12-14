@@ -267,7 +267,13 @@ export function isReadOnly(part: string): boolean {
   if (words.length === 2 && /^(--version|-v|-V|--help|-h|version)$/.test(words[1] ?? "")) return true;
   if (readOnlyCommands.has(program)) return true;
   if (program === "git") {
-    const rest = words.slice(1).filter((word) => !/^-C$|^--no-pager$/.test(word));
+    // "-C <path>" changes the folder: skip the path too, so that it is not read as the subcommand.
+    const rest: string[] = [];
+    for (let index = 1; index < words.length; index++) {
+      const word = words[index] as string;
+      if (word === "-C") index++;
+      else if (word !== "--no-pager") rest.push(word);
+    }
     const sub = rest[0] ?? "";
     if (readOnlyGit.has(sub) || readOnlyGit.has(`${sub} ${rest[1] ?? ""}`.trim())) return true;
     // Listing branches, tags, remotes, and stashes reads; giving a name creates or deletes.

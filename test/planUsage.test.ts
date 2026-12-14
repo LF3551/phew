@@ -96,6 +96,8 @@ describe("OpenRouter and DeepSeek", () => {
   });
 
   test("an OpenRouter key on the free tier without credits", () => {
+    // Without the key info the plan is unknown: no "Paid" label.
+    expect(parseOpenRouter({ data: { total_credits: 10, total_usage: 2 } }, undefined)?.plan).toBeUndefined();
     const usage = parseOpenRouter({}, { data: { is_free_tier: true } });
     expect(usage?.plan).toBe("Free");
     expect(usage?.main).toBeUndefined();

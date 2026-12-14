@@ -39,4 +39,6 @@ test("formats numbers for the user interface", () => {
   expect(formatCost(1.5)).toBe("$1.50");
   expect(formatTokens(950)).toBe("950");
   expect(formatTokens(12_300)).toBe("12.3k");
+  expect(formatTokens(999_949)).toBe("999.9k");
+  expect(formatTokens(999_999)).toBe("1.00M");
 });
