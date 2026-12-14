@@ -63,6 +63,8 @@ test("the model learns what to do with a program that waits", () => {
 test("a failed command counts the lines that report errors", () => {
   expect(countErrors("ok\nsrc/a.ts:3 error TS2304\nFAIL test/b\n✕ adds numbers\nTests: 1 failed, 2 passed")).toBe(3);
   expect(countErrors("Found 0 errors\nall good")).toBe(0);
+  // A zero count does not hide a real failure on the same line.
+  expect(countErrors("3 tests failed, 0 errors")).toBe(1);
 });
 
 test("terminal output links files with their line and column, and web addresses", () => {

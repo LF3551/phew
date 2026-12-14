@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- A failed command that prints "0 errors" on the same line as a real error now counts that error in its summary.
+
 ## [1.4.1] - 2026-11-21
 
 ### Added
