@@ -49,6 +49,11 @@ describe("attachments", () => {
     expect(parseAttachment({ kind: "image", mimeType: "image/png", data: "<script>" })).toBeUndefined();
     expect(parseAttachment({ kind: "selection", path: "a", startLine: "x", endLine: 2, text: "" })).toBeUndefined();
     expect(parseAttachment({ kind: "shell", command: "rm" })).toBeUndefined();
+    // null is not a line (Number(null) is 0), and the range must run forward.
+    expect(
+      parseAttachment({ kind: "selection", path: "a.ts", startLine: null, endLine: null, text: "x" }),
+    ).toBeUndefined();
+    expect(parseAttachment({ kind: "selection", path: "a.ts", startLine: 5, endLine: 2, text: "x" })).toBeUndefined();
     expect(attachmentLabel({ kind: "selection", path: "a.ts", startLine: 2, endLine: 5, text: "" })).toBe("a.ts:2-5");
   });
 

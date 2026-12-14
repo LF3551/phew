@@ -38,9 +38,11 @@ export function parseAttachment(value: unknown): Attachment | undefined {
     case "selection": {
       const path = text(item.path, 1000);
       const body = text(item.text, 200_000);
-      const startLine = Number(item.startLine);
-      const endLine = Number(item.endLine);
-      if (!path || body === undefined || !Number.isInteger(startLine) || !Number.isInteger(endLine)) return undefined;
+      // Only numbers count: Number(null) is 0 and would pass as line 0.
+      const startLine = typeof item.startLine === "number" ? item.startLine : Number.NaN;
+      const endLine = typeof item.endLine === "number" ? item.endLine : Number.NaN;
+      const lines = [startLine, endLine].every((line) => Number.isInteger(line) && line >= 1);
+      if (!path || body === undefined || !lines || startLine > endLine) return undefined;
       return { kind: "selection", path, startLine, endLine, text: body, language: text(item.language, 50) };
     }
     case "terminal": {
