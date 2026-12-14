@@ -8,4 +8,5 @@ In **Phew Settings → Commits**, you see the author and the signing that commit
 - `Signed-off-by` (Developer Certificate of Origin).
 - GPG or SSH signing: follow Git, always, or never.
 - A different author for commits made with Phew.
-- Extra trailers. Phew never adds co-authors by itself.
+- Extra trailers.
+  Phew never adds co-authors by itself.
