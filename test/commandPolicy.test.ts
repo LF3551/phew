@@ -3,6 +3,7 @@ import {
   allowPrefix,
   decideCommand,
   findDanger,
+  isReadOnly,
   secretFileIn,
   splitCommand,
   whyAllowed,
@@ -169,4 +170,9 @@ describe("commands that touch files with secrets", () => {
   test("reading commands without secrets still run without asking in Smart mode", () => {
     expect(decideCommand("cat README.md && git log -3", smart)).toEqual({ kind: "allow" });
   });
+});
+
+test("git -C with a folder is read-only when its subcommand is", () => {
+  expect(isReadOnly("git -C sub status")).toBe(true);
+  expect(isReadOnly("git -C sub commit -m x")).toBe(false);
 });
