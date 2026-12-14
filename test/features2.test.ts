@@ -362,6 +362,10 @@ describe("MCP configuration", () => {
         "broken": { "type": "stdio" }
       }
     }`;
+    // A null entry in inputs is skipped and keeps the servers of the file.
+    const withNull = parseMcpFile('{"servers":{"a":{"command":"x"}},"inputs":[null,7]}', ".vscode/mcp.json");
+    expect(withNull.servers.map((server) => server.name)).toEqual(["a"]);
+    expect(withNull.inputs).toEqual([]);
     const parsed = parseMcpFile(vscodeFile, ".vscode/mcp.json");
     expect(parsed.servers.map((server) => server.name)).toEqual(["github", "fs"]);
     expect(parsed.inputs).toEqual([{ id: "token", description: "GitHub token", password: true }]);
