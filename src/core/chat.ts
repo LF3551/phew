@@ -113,8 +113,9 @@ export function numberArgument(args: Record<string, unknown>, name: string): num
 /** Shortens long text and keeps the start and the end, where errors usually are. */
 export function truncateMiddle(text: string, limit: number): string {
   if (text.length <= limit) return text;
-  const half = Math.floor((limit - 40) / 2);
-  return `${text.slice(0, half)}\n[… ${text.length - 2 * half} characters omitted …]\n${text.slice(-half)}`;
+  // A limit below the marker leaves no room for text: keep nothing, not the whole text (slice(-0) is slice(0)).
+  const half = Math.max(0, Math.floor((limit - 40) / 2));
+  return `${text.slice(0, half)}\n[… ${text.length - 2 * half} characters omitted …]\n${text.slice(text.length - half)}`;
 }
 
 function messageSize(message: ChatMessage): number {
