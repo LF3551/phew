@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- A model with a context window of 999,600 tokens shows `1M` instead of `1000K`.
 - A failed command that prints "0 errors" on the same line as a real error now counts that error in its summary.
 - An MCP config file with a `null` entry in `inputs` no longer drops all of its servers.
 - A rule with a brace pattern in `applyTo`, such as `src/**/*.{ts,tsx}`, now applies to the files it names.
