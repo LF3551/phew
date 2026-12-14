@@ -115,7 +115,32 @@ export function stripJsonComments(text: string): string {
       index++;
     } else result += character;
   }
-  return result.replace(/,(\s*[}\]])/g, "$1");
+  return removeTrailingCommas(result);
+}
+
+/** Removes commas before `}` or `]`, but never inside a string such as "a,}". */
+function removeTrailingCommas(text: string): string {
+  let result = "";
+  let inString = false;
+  for (let index = 0; index < text.length; index++) {
+    const character = text[index] as string;
+    if (inString) {
+      result += character;
+      if (character === "\\") {
+        result += text[index + 1] ?? "";
+        index++;
+      } else if (character === '"') inString = false;
+      continue;
+    }
+    if (character === '"') inString = true;
+    if (character === ",") {
+      let next = index + 1;
+      while (next < text.length && /\s/.test(text[next] as string)) next++;
+      if (text[next] === "}" || text[next] === "]") continue;
+    }
+    result += character;
+  }
+  return result;
 }
 
 export interface VariableContext {
